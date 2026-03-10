@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Code Generator</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+input{
+padding:12px;
+width:300px;
+}
+
+button{
+padding:12px 20px;
+background:#22c55e;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+textarea{
+width:90%;
+height:300px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>My AI Code Generator</h1>
+
+<input id="prompt" placeholder="Enter website idea">
+
+<br><br>
+
+<button onclick="generateCode()">Generate Code</button>
+
+<br>
+
+<textarea id="result"></textarea>
+
+<script>
+
+async function generateCode(){
+
+let prompt=document.getElementById("prompt").value;
+
+let response=await fetch("https://api.openai.com/v1/chat/completions",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer YOUR_API_KEY"
+},
+
+body:JSON.stringify({
+
+model:"gpt-4o-mini",
+
+messages:[
+{role:"user",content:"Write HTML CSS code for "+prompt}
+]
+
+})
+
+})
+
+let data=await response.json();
+
+document.getElementById("result").value=data.choices[0].message.content;
+
+}
+
+</script>
+
+</body>
+
+</html>
